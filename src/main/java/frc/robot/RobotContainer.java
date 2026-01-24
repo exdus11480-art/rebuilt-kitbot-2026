@@ -74,7 +74,7 @@ public class RobotContainer {
     }
 
     private Command feedAndShootCommand() {
-        return intakeLauncher.setVoltage(12).alongWith(feeder.setVoltage(7));
+        return intakeLauncher.setVoltage(9).alongWith(feeder.setVoltage(7));
     }
 
     /**
