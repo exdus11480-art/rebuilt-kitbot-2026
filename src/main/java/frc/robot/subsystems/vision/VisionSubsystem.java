@@ -1,7 +1,7 @@
 package frc.robot.subsystems.vision;
 
 import edu.wpi.first.wpilibj2.command.*;
-import frc.robot.LimelightHelpers;
+import frc.robot.util.LimelightHelpers;
 
 public class VisionSubsystem extends SubsystemBase {
 
