@@ -11,7 +11,7 @@ public class FeederSubsystem extends SubsystemBase {
     private final SparkMax feederRoller;
 
     public FeederSubsystem() {
-        feederRoller = new SparkMax(FeederConfigs.feederMotorID, SparkLowLevel.MotorType.kBrushless);
+        feederRoller = new SparkMax(FeederConfigs.feederMotorID, SparkLowLevel.MotorType.kBrushed);
         feederRoller.configure(
                 FeederConfigs.feederConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }

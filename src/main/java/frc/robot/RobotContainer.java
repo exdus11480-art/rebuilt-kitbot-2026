@@ -65,7 +65,7 @@ public class RobotContainer {
         primary.rightTrigger().whileTrue(feedAndShootCommand());
 
         primary.leftBumper().whileTrue(intakeLauncher.eject());
-
+        primary.a().onTrue(intakeCommand().withTimeout(5));
         primary.rightBumper().whileTrue(autoAim);
     }
 
@@ -74,7 +74,7 @@ public class RobotContainer {
     }
 
     private Command feedAndShootCommand() {
-        return intakeLauncher.setVoltage(8).alongWith(feeder.setVoltage(7));
+        return intakeLauncher.setVoltage(12).alongWith(feeder.setVoltage(7));
     }
 
     /**

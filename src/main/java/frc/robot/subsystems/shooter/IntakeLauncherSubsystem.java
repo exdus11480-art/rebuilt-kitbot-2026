@@ -1,15 +1,21 @@
 package frc.robot.subsystems.shooter;
 
-import com.ctre.phoenix6.hardware.TalonFX;
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.constants.Constants;
 
 public class IntakeLauncherSubsystem extends SubsystemBase {
-    private final TalonFX intakeLauncherMotor;
+    private final SparkMax intakeLauncherMotor;
 
     public IntakeLauncherSubsystem() {
-        intakeLauncherMotor = new TalonFX(IntakeLauncherConfigs.intakeLauncherMotorID, Constants.rioBus);
+        intakeLauncherMotor = new SparkMax(IntakeLauncherConfigs.intakeLauncherMotorID, MotorType.kBrushed);
+        intakeLauncherMotor.configure(
+                IntakeLauncherConfigs.intakeLauncherConfig,
+                ResetMode.kResetSafeParameters,
+                PersistMode.kPersistParameters);
     }
 
     public Command setVoltage(double voltage) {
