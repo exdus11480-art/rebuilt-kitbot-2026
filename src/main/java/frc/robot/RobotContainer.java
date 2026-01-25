@@ -64,8 +64,7 @@ public class RobotContainer {
         primary.leftTrigger().whileTrue(intakeCommand());
         primary.rightTrigger().whileTrue(feedAndShootCommand());
 
-        primary.leftBumper().whileTrue(intakeLauncher.eject());
-        primary.a().onTrue(intakeCommand().withTimeout(5));
+        primary.leftBumper().whileTrue(ejectCommand());
         primary.rightBumper().whileTrue(autoAim);
     }
 
@@ -77,6 +76,9 @@ public class RobotContainer {
         return intakeLauncher.setVoltage(9).alongWith(feeder.setVoltage(7));
     }
 
+    private Command ejectCommand() {
+        return intakeLauncher.setVoltage(-6).alongWith(feeder.setVoltage(4));
+    }
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.
      *
