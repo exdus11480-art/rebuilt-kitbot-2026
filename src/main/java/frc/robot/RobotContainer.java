@@ -69,15 +69,15 @@ public class RobotContainer {
     }
 
     private Command intakeCommand() {
-        return intakeLauncher.setVoltage(8).alongWith(feeder.setVoltage(-6));
+        return intakeLauncher.setVoltage(8).alongWith(feeder.setVoltage(-8));
     }
 
     private Command feedAndShootCommand() {
-        return intakeLauncher.setVoltage(9).alongWith(feeder.setVoltage(7));
+        return intakeLauncher.setVoltage(10).alongWith(feeder.setVoltage(9));
     }
 
     private Command ejectCommand() {
-        return intakeLauncher.setVoltage(-6).alongWith(feeder.setVoltage(4));
+        return intakeLauncher.setVoltage(-6).alongWith(feeder.setVoltage(6));
     }
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.
