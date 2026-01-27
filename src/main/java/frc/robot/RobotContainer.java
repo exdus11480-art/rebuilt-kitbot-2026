@@ -60,9 +60,9 @@ public class RobotContainer {
      */
     private void configureBindings() {
         drive.setDefaultCommand(new Drive(drive, primary));
-        // intakeLauncher.setDefaultCommand(intakeCommand());
+        intakeLauncher.setDefaultCommand(intakeCommand());
 
-        primary.leftTrigger().whileTrue(intakeCommand());
+        // primary.leftTrigger().whileTrue(intakeCommand());
         primary.rightTrigger().whileTrue(feedAndShootCommand());
 
         primary.leftBumper().whileTrue(ejectCommand());
@@ -70,7 +70,7 @@ public class RobotContainer {
     }
 
     private Command intakeCommand() {
-        return intakeLauncher.setVoltage(6).alongWith(feeder.setVoltage(-6));
+        return intakeLauncher.setVoltage(5).alongWith(feeder.setVoltage(-5));
     }
 
     private Command feedAndShootCommand() {
