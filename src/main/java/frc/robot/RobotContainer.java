@@ -10,6 +10,9 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Commands.AutoAim;
 import frc.robot.Commands.Drive;
+import frc.robot.commands.EjectCommand;
+import frc.robot.commands.FeedAndShootCommand;
+import frc.robot.commands.IntakeCommand;
 import frc.robot.constants.Constants;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.intake.FeederSubsystem;
@@ -50,36 +53,17 @@ public class RobotContainer {
     }
 
     /**
-     * Use this method to define your trigger->command mappings. Triggers can be created via the
-     * {@link Trigger#Trigger(java.util.function.BooleanSupplier)} constructor with an arbitrary
-     * predicate, or via the named factories in {@link
-     * edu.wpi.first.wpilibj2.command.button.CommandGenericHID}'s subclasses for {@link
-     * CommandXboxController Xbox}/{@link edu.wpi.first.wpilibj2.command.button.CommandPS4Controller
-     * PS4} controllers or {@link edu.wpi.first.wpilibj2.command.button.CommandJoystick Flight
-     * joysticks}.
+     * Use this method to define your trigger->command mappings.
      */
     private void configureBindings() {
         drive.setDefaultCommand(new Drive(drive, primary));
-        // intakeLauncher.setDefaultCommand(intakeCommand());
 
-        primary.leftTrigger().whileTrue(intakeCommand());
-        primary.rightTrigger().whileTrue(feedAndShootCommand());
-
-        primary.leftBumper().whileTrue(ejectCommand());
+        primary.leftTrigger().whileTrue(new IntakeCommand(intakeLauncher));
+        primary.rightTrigger().whileTrue(new FeedAndShootCommand(intakeLauncher, feeder));
+        primary.leftBumper().whileTrue(new EjectCommand(intakeLauncher, feeder));
         primary.rightBumper().whileTrue(autoAim);
     }
 
-    private Command intakeCommand() {
-        return intakeLauncher.setVoltage(7.9).alongWith(feeder.setVoltage(-8.4));
-    }
-
-    private Command feedAndShootCommand() {
-        return intakeLauncher.setVoltage(10).alongWith(feeder.setVoltage(9));
-    }
-
-    private Command ejectCommand() {
-        return intakeLauncher.setVoltage(-8).alongWith(feeder.setVoltage(8));
-    }
     /**
      * Use this to pass the autonomous command to the main {@link Robot} class.
      *

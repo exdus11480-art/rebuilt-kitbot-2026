@@ -4,7 +4,6 @@ import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
-import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class IntakeLauncherSubsystem extends SubsystemBase {
@@ -18,15 +17,11 @@ public class IntakeLauncherSubsystem extends SubsystemBase {
                 PersistMode.kPersistParameters);
     }
 
-    public Command setVoltage(double voltage) {
-        return startEnd(() -> intakeLauncherMotor.setVoltage(voltage), () -> intakeLauncherMotor.setVoltage(0));
+    public void setVoltage(double voltage) {
+        intakeLauncherMotor.setVoltage(voltage);
     }
 
-    public Command eject() {
-        return startEnd(() -> intakeLauncherMotor.setVoltage(-6), () -> intakeLauncherMotor.setVoltage(0));
-    }
-
-    public Command testing() {
-        return startEnd(() -> intakeLauncherMotor.set(1), () -> intakeLauncherMotor.set(0));
+    public void stop() {
+        intakeLauncherMotor.setVoltage(0);
     }
 }
